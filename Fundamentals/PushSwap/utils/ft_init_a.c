@@ -41,26 +41,39 @@ static int	is_args_valid(int argc, char **argv)
 	ssize_t	val;
 	ssize_t	comp;
 	int		tmp_argc;
+	int		i;
+	int		dig_start;
 
-	while (argc - 1 > 0)
+	i = 1;
+	while (i <= argc - 1)
 	{
-		if (!ft_isdigit(argv[argc - 1])
-			&& ft_strncmp(argv[argc - 1], "--", 2) == 0)
-			return (1);
-		else if (!ft_isdigit(argv[argc - 1]))
-			return (0);
-		val = ft_atoi(argv[argc - 1]);
-		if (val > 2147483647 || val < -2147483648)
-			return (0);
-		tmp_argc = argc - 2;
-		while (tmp_argc > 0)
+		if (dig_start == 0)
 		{
-			comp = ft_atoi(argv[tmp_argc]);
-			if (!ft_is_equal(val, comp, argv[tmp_argc]))
+			if (!ft_isdigit(argv[i])
+					&& ft_strncmp(argv[i], "--", 2) != 0)
 				return (0);
-			tmp_argc--;
+			else if (ft_isdigit(argv[i]))
+			{
+				dig_start = 1;
+				i--;
+			}
+			i++;
 		}
-		argc--;
+		else
+		{
+			val = ft_atoi(argv[i]);
+			if (val > 2147483647 || val < -2147483648)
+				return (0);
+			tmp_argc = i + 1;
+			while (tmp_argc < argc - 1)
+			{
+				comp = ft_atoi(argv[tmp_argc]);
+				if (!ft_is_equal(val, comp, argv[tmp_argc]))
+					return (0);
+				tmp_argc++;
+			}
+			i++;
+		}
 	}
 	return (1);
 }
