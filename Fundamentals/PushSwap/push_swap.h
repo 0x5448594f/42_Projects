@@ -67,6 +67,7 @@ t_stack			*ft_unpile(t_stack **lst);
 t_stack			*ft_lstnew(int content);
 t_stack			*get_smaller(t_stack *a);
 t_stack			*get_higher(t_stack *a);
+void			ft_lstclear(t_stack **lst);
 
 double			ft_disorder(t_stack **stack);
 

@@ -34,7 +34,9 @@ static int	get_algo_from_arg(int argc, char **argv, t_bench **bench)
 		argc--;
 	}
 	if (*bench != NULL && val == -1)
+	{
 		val = 4;
+	}
 	return (val);
 }
 

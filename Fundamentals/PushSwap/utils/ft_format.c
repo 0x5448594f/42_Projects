@@ -41,6 +41,8 @@ const char	*scheme_complexity(int alg)
 		return ("O(n\u221An)");
 	if (alg == 3 || alg == 7)
 		return ("O(nlogn)");
+	if (alg == 4)
+		return ("O(1)");
 	return (NULL);
 }
 
@@ -75,4 +77,5 @@ void	print_bench(t_bench *bench, double disorder, int alg)
 		bench->sa, bench->sb, bench->ss, bench->pa, bench->pb);
 	ft_printf("[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
 		bench->ra, bench->rb, bench->rr, bench->rra, bench->rrb, bench->rrr);
+	free(bench);
 }

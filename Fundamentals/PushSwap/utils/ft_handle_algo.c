@@ -16,8 +16,9 @@ void	ft_handle_algo(int *algo_value, t_stack **a, t_bench **bench)
 {
 	t_stack	*b;
 
-	b = malloc(sizeof(t_stack));
 	b = NULL;
+	(void)a;
+	(void)bench;
 	if (*algo_value == 1)
 		ft_insertion_sort(a, &b, bench);
 	else if (*algo_value == 2)
@@ -26,4 +27,5 @@ void	ft_handle_algo(int *algo_value, t_stack **a, t_bench **bench)
 		ft_radix_sort(a, &b, bench);
 	else if (*algo_value == 4)
 		*algo_value += adaptative_choice(a, &b, bench);
+	ft_lstclear(&b);
 }

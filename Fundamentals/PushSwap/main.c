@@ -27,11 +27,15 @@ int	main(int argc, char **argv)
 	if (arg == -1)
 	{
 		ft_putstr(2, "Error\n");
+		ft_lstclear(&a);
+		free(bench);
 		return (1);
 	}
 	disorder = ft_disorder(&a);
-	ft_handle_algo(&arg, &a, &bench);
+	if (disorder != 0)
+		ft_handle_algo(&arg, &a, &bench);
 	if (bench)
 		print_bench(bench, disorder, arg);
+	ft_lstclear(&a);
 	return (0);
 }

@@ -19,6 +19,7 @@ SRCS  =		main.c\
 		ft_printf/ft_putnbr.c\
 		ft_printf/ft_putstr.c\
 		utils/ft_disorder.c\
+		utils/ft_lstclear.c\
 		utils/ft_stack_indent.c\
 		utils/ft_rank.c\
 		utils/ft_strcmp.c\
