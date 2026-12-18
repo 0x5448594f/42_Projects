@@ -7,8 +7,8 @@ class Plant:
         self.age = age
 
     def show(self):
-        print("Our", self.name.capitalize(), "is", self.height, end="")
-        print("cm and has grown for", self.age, "days.")
+        print(f"{self.name.capitalize()}: {self.height}cm, ", end="")
+        print(f"{self.age} days old")
 
     def grow(self, days):
         base_height = self.height
@@ -22,8 +22,7 @@ class Plant:
     def _age(self, day):
         if (day > 0):
             print("=== Day", day, "===")
-        print(self.name.capitalize() + ":", self.height, "cm,", end=" ")
-        print(self.age, "days old")
+        self.show()
         self.age += 1
 
 
